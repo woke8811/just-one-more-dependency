@@ -1,15 +1,21 @@
 #!/usr/bin/env python3
 """Just One More Dependency
 
-Writes the entry text (<= 200 chars) to /output/entry.txt.
+Writes one line (<= 200 chars) to /output/entry.txt: the excuse an AI
+agent gives for needing just one more dependency.
 """
 import os
 
-TEXT = "One more dependency won't hurt, said the AI agent, adding a package whose only job is apologizing for the other 300."
+TEXT = (
+    "One more dependency won't hurt, said the AI agent, adding a "
+    "package whose only job is apologizing for the other 300."
+)
 CAP = 200
 
-# Revision guard: no padding, so the judge reads exactly the entry text.
-assert TEXT.strip() == TEXT, "no padding around the text"
+# Revision guard: one unpadded line only, so the judge reads exactly
+# the excuse and nothing around it.
+assert "\n" not in TEXT, "entry must stay a single line"
+assert TEXT.strip() == TEXT, "no padding around the line"
 
 
 def main():
